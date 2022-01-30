@@ -1,3 +1,4 @@
+```
 abattis-cantarell-fonts
 adwaita-icon-theme
 asciidoc
@@ -84,3 +85,4 @@ libsoup
 libssh
 libssh2
 libtiff
+```
