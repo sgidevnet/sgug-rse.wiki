@@ -253,7 +253,6 @@ tdnf list
 ```
 * Each of these commands should work. tdnf should be able to fetch and install rpms from the dnf repos.
 
+# Compiling with clang
 
-
-
-
+To compile packages with clang, uncomment the two 'export' lines in worldrebuilder.sh, rpmbuildPackage().
