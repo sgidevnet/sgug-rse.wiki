@@ -256,3 +256,7 @@ tdnf list
 # Compiling with clang
 
 To compile packages with clang, uncomment the two 'export' lines in worldrebuilder.sh, rpmbuildPackage().
+* [Packages that build cleanly with clang](https://github.com/sgidevnet/sgug-rse/wiki/sgug-rse-packages-that-build-cleanly-with-clang)
+* Packages that fail to build with clang
+
+
