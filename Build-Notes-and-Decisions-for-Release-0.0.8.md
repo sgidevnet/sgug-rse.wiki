@@ -6,9 +6,9 @@
 # Minimal Bootstrap
 ## Requirements
 * IRIX chroot
-* list of packages that tdnf requires
-* packages rebuilt
-* packages installed into chroot
+* Create a list of packages that tdnf requires
+* Build the packages 
+* Install packages into chroot
 * tarball of /usr/sgug from chroot after package installation
 * testing to ensure tdnf can fetch and install packages
 
@@ -144,6 +144,46 @@ git checkout 0.0.8alpha
 git checkout -b unx_0.0.8alpha
 cp ~/path/to/my/new/releasepackages.lst ~/sgug-rse.git/.
 ```
+
+# Building the packages
+We need to build fresh new packages. This ensures we have any changes and that any interdependent packages are matched to their latest versions.
+
+## Worldrebuilder
+I've modified the worldrebuilder.sh script created by sgug_world_builder and modified it for safety and sanity.
+
+https://gist.github.com/unxmaal/a0968a8a28311fdc1a229fe70b6d3495
+
+This version shouldn't delete your ~/rpmbuild and might output to the proper locations. You'd better check for yourself.
+
+At the very least, fix the initial path vars for your home directory.
+
+### Initial setup
+```
+mkdir -p ~/tiny_build
+cd ~/tiny_build
+mkdir -p output/{PROGRESS,RPMS,SRPMS}
+```
+
+### Append the packages and SRPMs to the script
+```
+for i in $(cat ~/sgug-rse.git/releasepackages.lst) ; do _bn=$(basename $(find ~/rpmbuild/SRPMS -name $i\*.rpm|sort -u|tail -n1) ) ; echo "doPackageBuild '$i' '$_bn'" ; done > do_list.txt
+```
+Confirm this list looks relatively sane, then append it to this script.
+```
+cat do_list.txt >> worldrebuilder.sh
+```
+
+### Run worldrebuilder
+```
+cd ~/tiny_build
+# worldrebuilder will create its own ephemeral rpmbuild directory at the location you specify. 
+bash -x worldrebuilder.sh /usr/people/edodd/btw/tiny_build/rpmbuild
+```
+
+### Monitoring progress
+You can watch progress by tailing the logs in ~/tiny_build/output/PROGRESS
+
+
 
 
 
