@@ -9,7 +9,7 @@
 * Create a list of packages that tdnf requires
 * Build the packages 
 * Install packages into chroot
-* tarball of /usr/sgug from chroot after package installation
+* Create a tarball of /usr/sgug from chroot after package installation
 * testing to ensure tdnf can fetch and install packages
 
 ## IRIX chroot
@@ -183,9 +183,75 @@ bash -x worldrebuilder.sh /usr/people/edodd/btw/tiny_build/rpmbuild
 ### Monitoring progress
 You can watch progress by tailing the logs in ~/tiny_build/output/PROGRESS
 
+# Installing the Packages Into Chroot
+## Initialize the rpmdb
+As your non-root user
+```
+sudo rpm --root="${_tinybuild}/chroot" --initdb
+```
 
+## Install all of the rpms
+The packages are very opinionated, and seem to have file-level dependencies that aren't listed in their specs. 
 
+I gave up trying to solve that problem and hit it real hard with the --nodeps hammer.
 
+```
+sudo rpm -ivh  --root=/usr/people/YOURS/tiny_build/chroot output/RPMS/noarch/*.rpm output/RPMS/mips/*.rpm --nodeps
+```
+
+## Test the chroot again
+```
+sudo chroot ./chroot /bin/csh
+# run 'ls' to confirm the chroot works
+ls
+# run sgugshell to confirm that works
+/usr/sgug/bin/sgugshell
+# test a few other sgug binaries. 
+# Note that thus far, applications needing a network won't work inside a chroot. This includes tdnf.
+# Also, rpm seems to segfault within a chroot.
+```
+
+# Create the sgug-rse minimal tarball
+
+From within the chroot
+```
+sudo chroot ./chroot /bin/csh
+/usr/sgug/bin/sgugshell
+cd /usr
+tar cvf sgug_yourtest.tar sgug
+exit
+```
+
+Copy the tarball to /usr/.
+```
+sudo cp ~/tiny_build/chroot/usr/sgug_yourtest.tar /usr/.
+```
+
+## Extracting and testing the sgug-rse minimal tarball
+WARNING: the next few steps can be destructive if you screw up. Don't screw up.
+
+* Log out of every shell or terminal on your SGI.
+* Log back in
+* su as root
+* Do NOT run any /usr/sgug binaries or shells
+* Relocate /usr/sgug, then extract sgug_yourtest.tar
+
+```
+cd /usr
+mv sgug sgug_working
+tar cvf sgug_yourtest.tar
+```
+
+* Test the new deploy
+```
+# Still as root, continuing from before
+/usr/sgug/bin/sgugshell
+# test rpm
+rpm -qa
+# test tdnf
+tdnf list
+```
+* Each of these commands should work. tdnf should be able to fetch and install rpms from the dnf repos.
 
 
 
