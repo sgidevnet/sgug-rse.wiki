@@ -64,5 +64,90 @@ sudo mknod -m 666 ./chroot/dev/zero c 37 0
 sudo mknod -m 666 ./chroot/dev/tty c 2 0
 ```
 
+# Creating the Minimal Bootstrap List
+## sgug-rpm-tools
+
+I tried to use https://github.com/sgidevnet/sgug-rpm-tools but have found several deficiencies.
+
+### sgug_minimal_computer
+* The first phase uses sgug_minimal_computer to create the minimal list of packages for a release
+  * this program is biased within its code to select packages for a full deploy, vs just the reqs for a tdnf-installed release
+  * it does not seem to resolve all dependencies
+
+### sgug_world_builder
+* The second phase uses sgug_world_builder to generate a script 'worldrebuilder.sh' from the 'releasepackages.lst' created by sgug_minimal_computer
+* worldrebuilder.sh is extremely flawed
+  * by default it warns you not to use it and exits
+  * it uses many hardcoded paths
+  * its first action is to rm -rf ~/rpmbuild
+  * it conflates its input and output directories
+
+## Unx's current modified method
+This involves a lot of hackery.
+
+### Compilertron
+Thanks to Vlad's efforts, Compilertron can query sgug-rse's DNF repos.
+
+After many experiments I've determined that while tdnf shows rpm as a requirement, it does not show all of rpm's requirements.
+
+```
+#run compilertron
+docker-compose up -d compilertron
+# exec into the container
+docker exec -it compilertron bash
+# get the tree for each dep
+mkdir -p tmp
+cd tmp
+for i in bash tdnf sgugshell mksh tar unzip gzip bzip2 cpio xz libdb zstd; do sgug-dnf  repoquery --requires --tree $i > $i.txt ; done
+# now copy all of these to a desktop with a good editor. you'll need it.
+scp *.txt you@yourdesktop:some/path/.
+```
+
+### Text Munging
+Each of these files will contain the dependency tree rendered like this:
+```
+gzip-0:1.9-2.sgug.mips
+ \_ coreutils-0:8.30-7.sgug.mips [7: libgcc_s.so.1, libc.so.1, libintl.so.8, libpthread.so, libiconv.so.2, ncurses, coreutils-common = 8.30-7.sgug]
+ |   \_ coreutils-common-0:8.30-7.sgug.mips [0: ]
+ |   \_ gettext-0:0.19.8.1-4.sgug.mips [17: libgcc_s.so.1, libm.so, libc.so.1, /usr/sgug/bin/sh, libpthread.so, libdicl-0.1.so.0, libglib-2.0.so.0, libiconv.so.2, libtinfo.so, libxml2.so.2, libxml2.so.2(LIBXML2_2.4.30),
+```
+In your editor, do whatever fancy find'n'replace is required to remove the ASCII tree drawings, so that each line begins with the package names.
+
+Further munge this by cutting based on ':', and sort and uniq. I do this in one line:
+```
+cat *.txt | cut -d':' -f1 | sort -u > rollup.txt
+```
+
+Edit rollup.txt and remove '-0', '-1', and sometimes '-2'. Sort and uniq again.
+
+The resulting file will have a list of _packages_ but these will not necessarily be the same as the sgug-rse package.
+
+For example, you might see
+```
+bzip2
+bzip2-libs
+```
+
+Before you delete an entry, test with 'ls -la ~/sgug-rse.git/packages/| grep bzip2` and look for bzip2-libs.
+
+In most cases there will only be 'bzip2', but it doesn't take very long to confirm. 
+
+Finally, name your munged list 'releasepackages.lst'.
+
+### Working with Git
+You should create your own branch for working with sgug-rse. This should be based on the 0.0.8alpha branch.
+
+```
+cd ~/sgug-rse.git
+git fetch -a
+git checkout 0.0.8alpha
+git checkout -b unx_0.0.8alpha
+cp ~/path/to/my/new/releasepackages.lst ~/sgug-rse.git/.
+```
+
+
+
+
+
 
 
