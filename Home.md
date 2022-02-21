@@ -27,13 +27,13 @@ Want to help? Please see our [contribution guide](contributing.md).
 rm -rf /usr/sgug/*
 ```
 
-**(1)** Add your user account to the irix `sys` group - this will allow you to use the sgug `sudo` out of the box with your user password - then you can follow the steps below without additional hoop jumping.
+### **(1)** Add your user account to the irix `sys` group - this will allow you to use the sgug `sudo` out of the box with your user password - then you can follow the steps below without additional hoop jumping.
 
 Need help with setting up sudo? Please see our [troubleshooting guide](troubleshooting.md).
 
 
 
-**(2)** Ensure your system can cope with long command line buffers:
+### **(2)** Ensure your system can cope with long command line buffers:
 
 ```shell
 # As root
@@ -44,7 +44,7 @@ systune ncargs
 systune ncargs 262144
 ```
 
-**(3)** Download the artifacts for the latest version from the github releases tab (assuming they aren't too big).
+### **(3)** Download the artifacts for the latest version from the github releases tab (assuming they aren't too big).
 
 You'll find three main archives:
 
@@ -53,7 +53,7 @@ sgug-rse-selfhoster-0.0.7beta.tar.gz
 sgug-rse-localrepo-0.0.7beta.tar.gz
 ```
 
-**(4)** Extract the selfhoster and local repo archives under `/usr` as root (important, sgug-rse _installation_ files are root owned and managed):
+### **(4)** Extract the selfhoster and local repo archives under `/usr` as root (important, sgug-rse _installation_ files are root owned and managed):
 
 ```shell
 su -  #(enter root password)
@@ -63,13 +63,13 @@ gunzip -dc /path/to/sgug-rse-localrepo-0.0.7beta.tar.gz | tar xf -
 (log out of root)
 ```
 
-**(5)** Setup SGUG environment.
+### **(5)** Setup SGUG environment.
 
 ```shell
 TODO
 ```
 
-**(6)** Now you can search for and install sgug RPM packages. Note that you have to be root in order for the `tdnf` tool to work:
+### **(6)** Now you can search for and install sgug RPM packages. Note that you have to be root in order for the `tdnf` tool to work:
 
 ```shell
 sudo tdnf install mpg123
@@ -103,6 +103,31 @@ mpg123 : Real time MPEG 1.0/2.0/2.5 audio player/decoder for layers 1, 2 and 3
 mpg123-devel : Real time MPEG 1.0/2.0/2.5 audio player/decoder for layers 1, 2 and 3
 mpg123-libs : Real time MPEG 1.0/2.0/2.5 audio player/decoder for layers 1, 2 and 3
 ```
+
+## Connect to the RSE Cloud Repo
+There are over 1000 more packages available as RPM binary installs from the SGUG Hosted RSE Repo in the Sky! SHRRITS!
+
+* become root
+You need to run this command as root as it will create a new repo file for you in usr/sgug/etc/yum.repos.d, which is owned by root.
+
+As root, copy and paste or enter this into the terminal:
+
+```
+cat <<EOF > /usr/sgug/etc/yum.repos.d/ports.sgi.sh-007.repo
+[ports.sgi.sh-007]
+name=SGI.SH SGUG RSE 0.0.7 Moneypenny MIPS3
+baseurl=https://ports.sgi.sh/repo/0.0.7
+enabled=1
+metadata_expire=3d
+type=rpm
+skip_if_unavailable=False
+gpgcheck=0
+repo_gpgcheck=0
+# don't use this now, but packages are signed and tdnf will be fixed soon to use them
+# gpgkey=file:///usr/sgug/etc/pki/rpm-gpg/RPM-GPG-KEY-sgugrse-primary
+EOF
+```
+
 
 ## (Re-)build RPMs from Source
 
