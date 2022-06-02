@@ -37,3 +37,12 @@ gunzip sgug_whatever.tar.gz
 /usr/sgug/bin/sgugshell
 # run some tests. tdnf should work.
 ```
+
+http://booterizer.com/files/irix_chroot.tar.gz
+
+if tdnf fails or whatever, you'll want to run this
+```
+sudo cp -Ra /usr/etc chroot/usr/.
+sudo cp -Ra /etc chroot/.
+sudo cp -Ra /usr/sgug/etc/yum.repos.d chroot/usr/sgug/etc/.
+```
