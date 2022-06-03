@@ -1,6 +1,20 @@
 In order to put some notes down about this thing.
 
 # Some Time and Notes from Discord
+Most recent notes at the top
+
+## June 2022 Work
+
+https://gist.github.com/unxmaal/a0968a8a28311fdc1a229fe70b6d3495
+
+U: this only handles the first phase, building the base set of packages that i'm pretty sure are all that's required for tdnf to function on a bare irix install, using the current 0.0.7 rse env on my o350, 
+the next phase is to 
+* install all those into a chroot, 
+* tarball the chroot, 
+* extract the tarball into an irix without an rse (or one that's been relocated), and 
+* test if tdnf works (and rpm can install rpms)
+
+## Jan 2022 Work & Notes
 
 ### Unxy Method
 ```
