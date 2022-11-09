@@ -15,13 +15,12 @@ Want to help? Please see our [contribution guide](contributing.md).
 rm -rf /usr/sgug/*
 ```
 
-### **(1)** Add your user account to the irix `sys` group - this will allow you to use the sgug `sudo` out of the box with your user password - then you can follow the steps below without additional hoop jumping.
+**(1)** Add your user account to the irix `sys` group - this will allow you to use the sgug `sudo` out of the box with your user password - then you can follow the steps below without additional hoop jumping.
 
 Need help with setting up sudo? Please see our [troubleshooting guide](troubleshooting.md).
 
 
-
-### **(2)** Ensure your system can cope with long command line buffers:
+**(2)** Ensure your system can cope with long command line buffers:
 
 ```shell
 # As root
@@ -32,7 +31,7 @@ systune ncargs
 systune ncargs 262144
 ```
 
-### **(3)** Download the artifacts for the latest version from the github releases tab (assuming they aren't too big).
+**(3)** Download the artifacts for the latest version from the github releases tab (assuming they aren't too big).
 
 You'll find three main archives:
 
@@ -41,7 +40,7 @@ sgug-rse-selfhoster-0.0.7beta.tar.gz
 sgug-rse-localrepo-0.0.7beta.tar.gz
 ```
 
-### **(4)** Extract the selfhoster and local repo archives under `/usr` as root (important, sgug-rse _installation_ files are root owned and managed):
+**(4)** Extract the selfhoster and local repo archives under `/usr` as root (important, sgug-rse _installation_ files are root owned and managed):
 
 ```shell
 su -  #(enter root password)
@@ -51,13 +50,13 @@ gunzip -dc /path/to/sgug-rse-localrepo-0.0.7beta.tar.gz | tar xf -
 (log out of root)
 ```
 
-### **(5)** Setup SGUG environment.
+**(5)** Setup SGUG environment.
 
 ```shell
 TODO
 ```
 
-### **(6)** Now you can search for and install sgug RPM packages. Note that you have to be root in order for the `tdnf` tool to work:
+**(6)** Now you can search for and install sgug RPM packages. Note that you have to be root in order for the `tdnf` tool to work:
 
 ```shell
 sudo tdnf install mpg123
@@ -81,16 +80,18 @@ Installing/Updating: mpg123-1.25.10-2.sgug.mips
 Complete!
 ```
 
-You can search for packages with:
+You can search for *local* packages with:
 
 ```shell
 sudo tdnf search mpg123
-```
-```
+
 mpg123 : Real time MPEG 1.0/2.0/2.5 audio player/decoder for layers 1, 2 and 3
 mpg123-devel : Real time MPEG 1.0/2.0/2.5 audio player/decoder for layers 1, 2 and 3
 mpg123-libs : Real time MPEG 1.0/2.0/2.5 audio player/decoder for layers 1, 2 and 3
 ```
+
+Read below to setup the cloud repo where there are many more newer packages!
+
 
 # Add the Cloud Repo
 
