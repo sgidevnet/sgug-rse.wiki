@@ -219,6 +219,9 @@ https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/31/Everythi
 
 Use these as at starting point and your work will be much easier. RSE 007 was built on FC31.
 
+All porting work is done in the *wip-testing* branch. Don't use master.
+
+[WIP testing branch- for all your porting needs](https://github.com/sgidevnet/sgug-rse/blob/wip-testing/README.md)
 
 ## Bugs
 There will be bugs, I'm afraid. This platform is relatively new, much as the GCC underpinning it is. Please do file an issue for things you find - it helps a lot to double check there isn't already one for the problem you have.
