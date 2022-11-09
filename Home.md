@@ -1,22 +1,10 @@
-Welcome to the sgug-rse wiki!
-
-# sgug-rse
-
-Silicon Graphics User Group RPM Software Environment
-
-## Licensing
-
-It is intended that any fedora `.spec` files listed here are under the "Fedora Project Contributor Agreement": https://fedoraproject.org/wiki/Legal:Fedora_Project_Contributor_Agreement.
-
-Notably - fedora specifically mentions spec file licensing here: https://fedoraproject.org/wiki/Licensing:Main#License_of_Fedora_SPEC_Files
-
-Unless otherwise stated, those `.spec` files remain under their original license as per their contribution to Fedora. This project does not attempt to supplant nor change the license of these works.
-
-The modifications from the original fedora `.spec` files fall under the license of the sgug-rse project, namely GPL3.
+Welcome to the Silicon Graphics User Group RPM Software Environment (sgug-rse) wiki!
 
 ## Contributing
-
 Want to help? Please see our [contribution guide](contributing.md).
+
+
+# Installation
 
 ## How to get this working
 
@@ -104,19 +92,21 @@ mpg123-devel : Real time MPEG 1.0/2.0/2.5 audio player/decoder for layers 1, 2 a
 mpg123-libs : Real time MPEG 1.0/2.0/2.5 audio player/decoder for layers 1, 2 and 3
 ```
 
+# Add the Cloud Repo
+
 ## Connect to the RSE Cloud Repo
 There are over 1000 more packages available as RPM binary installs from the SGUG Hosted RSE Repo in the Sky! SHRRITS!
 
 * become root
 You need to run this command as root as it will create a new repo file for you in usr/sgug/etc/yum.repos.d, which is owned by root.
 
-As root, copy and paste or enter this into the terminal:
+As root, copy and paste this into the terminal. It will create the proper repo file where the sgug rpm and tndf will find it.
 
 ```
 cat <<EOF > /usr/sgug/etc/yum.repos.d/ports.sgi.sh-007.repo
 [ports.sgi.sh-007]
 name=SGI.SH SGUG RSE 0.0.7 Moneypenny MIPS3
-baseurl=https://ports.sgi.sh/repo/0.0.7
+baseurl=http://ports.sgi.sh/repo/0.0.7
 enabled=1
 metadata_expire=3d
 type=rpm
@@ -128,9 +118,40 @@ repo_gpgcheck=0
 EOF
 ```
 
+Once you have the repo you can refresh and list files using TNDF:
+
+```
+$ sudo /usr/sgug/bin/tdnf --refresh list
+```
+
+See a package you like? installation or upgrades are super easy:
+
+```
+$ sudo /usr/sgug/bin/tdnf install netsurf-motif
+
+Installing:
+netsurf-motif                mips     3.10-3.sgug     ports.sgi.sh-007  4.66M 4881715
+
+Total installed size:   4.66M 4881715
+Is this ok [y/N]: y
+
+Downloading:
+netsurf-motif                          1567106   100%
+Testing transaction
+Running transaction
+Installing/Updating: netsurf-motif-3.10-3.sgug.mips
+
+Complete!
+```
+
+### More information
+Visit the SGUG Forum where I posted a guide to installing the cloud repo and then using it to upgrade your OpenSSH server from the very old version from Necochan to the new improved one waiting for you on the cloud repo. It will take you thru most of the steps to setup the repo and then add and upgrade packages that have been added since 007 was released.
+
+* [Forum Post on Cloud Repo](https://forums.sgi.sh/index.php?threads/setup-the-official-sgug-repo-upgrade-openssh.660/)
+
+# Building your own Packages
 
 ## (Re-)build RPMs from Source
-
 You can rebuild any of the existing package from source, for example if you want to try out different build options. For that you need to install the source RPM archive (`sgug-rse-srpms`) in addition to the `sgug-rse-selfhoster` and `sgug-rse-localrepo`.
 
 You want to contribute a new package to the sgug-rse repository? That's great! Please check out the [contribution guidelines](./contributing.md) for more details.
@@ -188,8 +209,27 @@ rpmbuild -ba ~/rpmbuild/SPECS/mpg123.spec --nocheck
 sudo rpm -ivh ~/rpmbuild/RPMS/mips/m4*.rpm
 ```
 
-## Bugs
+# Porting
+Want to try and port something over?
 
+Start with the FC 31 source packages.
+
+https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/31/Everything/source/tree/Packages/
+
+Use these as at starting point and your work will be much easier. RSE 007 was built on FC31.
+
+
+## Bugs
 There will be bugs, I'm afraid. This platform is relatively new, much as the GCC underpinning it is. Please do file an issue for things you find - it helps a lot to double check there isn't already one for the problem you have.
 
 Feel free to contact us on the forums or in discord and we may be able to help.
+
+
+## Licensing
+It is intended that any fedora `.spec` files listed here are under the "Fedora Project Contributor Agreement": https://fedoraproject.org/wiki/Legal:Fedora_Project_Contributor_Agreement.
+
+Notably - fedora specifically mentions spec file licensing here: https://fedoraproject.org/wiki/Licensing:Main#License_of_Fedora_SPEC_Files
+
+Unless otherwise stated, those `.spec` files remain under their original license as per their contribution to Fedora. This project does not attempt to supplant nor change the license of these works.
+
+The modifications from the original fedora `.spec` files fall under the license of the sgug-rse project, namely GPL3.
