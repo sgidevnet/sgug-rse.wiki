@@ -1,4 +1,4 @@
-Unxmaal contributed this short concise port guide at some point.
+Unxmaal contributed this short concise port guide at some point. I've updated it for fresh porting in 2023. There is only 007.
 
 # Before You Begin
 Make sure have all the RPM structure setup and RSE 007 installed and working. Your sugshell should be working. You should sort of know what sugshell is doing.
