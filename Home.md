@@ -212,7 +212,9 @@ sudo rpm -ivh ~/rpmbuild/RPMS/mips/m4*.rpm
 
 # Porting
 
-[[RSE porting guide]]
+_I've taken some very nice porting notes for Unxmaal and updated them, they should be current for 2023. We are still working in a world of FC31 and RSE 007. For better or worse that is where we are. Revel in it._
+
+## [[RSE porting guide]]
 
 Want to try and port something over?
 
