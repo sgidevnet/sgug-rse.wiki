@@ -211,6 +211,9 @@ sudo rpm -ivh ~/rpmbuild/RPMS/mips/m4*.rpm
 ```
 
 # Porting
+
+[[RSE porting guide]]
+
 Want to try and port something over?
 
 Start with the FC 31 source packages.
