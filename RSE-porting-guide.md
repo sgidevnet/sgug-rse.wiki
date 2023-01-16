@@ -1,15 +1,23 @@
 Unxmaal contributed this short concise port guide at some point.
 
-Structurally:
+# Finding SRCRPMS
+* look in FC31
+* they all live here in 2 places:
+* https://archives.fedoraproject.org/pub/archive/fedora/linux/updates/31/Everything/SRPMS/Packages/
+* https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/31/Everything/source/tree/Packages/
 
-# In your homedir:
+If you find your package in there your are 80% of the way already. Take that SRCRPM and use it as the basis of your port to RSE.
+
+# Setup Structure
+
+## In your homedir:
 
 ```
 ~/rpmbuild
 ~/sgug-rse.git #cloned from sgidev/sgug-rse
 ```
 
-# On Github:
+## On Github:
 * fork sgug-rse.git to your own repo
 * clone it to some machine (git may not work with ssh on irix)
 * cd sgug-rse
@@ -18,7 +26,7 @@ Structurally:
 * From Github, create a pull request to merge the upstream sgidev/sgug-rse.git wip branch into your fork's wip branch
 * on your local repo, git pull origin wip
 
-# Making a new port
+## Making a new port
 * Pick something to port
 * Check for an updated version here: https://download-ib01.fedoraproject.org/pub/fedora/linux/updates/31/Everything/SRPMS/Packages/
 * Else look here http://fedora.mirrors.pair.com/linux/releases/31/Everything/source/tree/Packages/
@@ -35,7 +43,7 @@ rpm -Uvh http://fedora.mirrors.pair.com/linux/releases/31/Everything/source/tree
 
 `sudo rpm -Uvh /usr/people/edodd/rpmbuild/RPMS/mips/auto-destdir*.rpm `
 
-# Adding a working spec to wip
+## Adding a working spec to wip
 (Since git+ssh doesn't work on my SGI, I copy stuff over to another system).
 
 * On my non-SGI workstation, in sgug-rse/
