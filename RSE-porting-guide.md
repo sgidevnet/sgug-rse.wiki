@@ -19,12 +19,12 @@ If you find your package in there your are 80% of the way already. Take that SRC
 
 ## On Github:
 * fork sgug-rse.git to your own repo
-* clone it to some machine (git may not work with ssh on irix)
+* clone it to some sgi machine with 007 (RSE 007 should have working ssh and git)
 * cd sgug-rse
-* git checkout -b wip
-* touch a file, git add and commit it, git push origin wip 
-* From Github, create a pull request to merge the upstream sgidev/sgug-rse.git wip branch into your fork's wip branch
-* on your local repo, git pull origin wip
+* git checkout -b wip-testing
+* touch a file, git add and commit it, git push origin wip-testing 
+* From Github, create a pull request to merge the upstream sgidev/sgug-rse.git wip-testing branch into your fork's wip-testing branch
+* on your local repo, git pull origin wip-testing
 
 ## Making a new port
 * Pick something to port
@@ -43,12 +43,10 @@ rpm -Uvh http://fedora.mirrors.pair.com/linux/releases/31/Everything/source/tree
 
 `sudo rpm -Uvh /usr/people/edodd/rpmbuild/RPMS/mips/auto-destdir*.rpm `
 
-## Adding a working spec to wip
-(Since git+ssh doesn't work on my SGI, I copy stuff over to another system).
-
+## Adding a working spec to wip-testing
 * On my non-SGI workstation, in sgug-rse/
 ```
-git checkout wip
+git checkout wip-testing
 git checkout -b auto-destdir
 ```
 
@@ -59,7 +57,7 @@ git checkout -b auto-destdir
 ```
 git add SPECS/auto-destdir.spec
 git commit -m "added auto-destdir"
-git push origin wip 
+git push origin wip-testing 
 ```
 
 * On github, my fork
