@@ -1,5 +1,10 @@
 Unxmaal contributed this short concise port guide at some point.
 
+# Before You Begin
+Make sure have all the RPM structure setup and RSE 007 installed and working. Your sugshell should be working. You should sort of know what sugshell is doing.
+* Read this: https://github.com/sgidevnet/sgug-rse/wiki#building-your-own-packages
+* test out re-building/packaging an existing RSE package before trying your first port.
+
 # Finding SRCRPMS
 * look in FC31
 * they all live here in 2 places:
