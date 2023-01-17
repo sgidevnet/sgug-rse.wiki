@@ -1,7 +1,7 @@
 Welcome to the Silicon Graphics User Group RPM Software Environment (sgug-rse) wiki!
 
 ## Contributing
-Want to help? Please see our [contribution guide](contributing.md).
+Want to help? Please see our [RSE porting guide](https://github.com/sgidevnet/sgug-rse/wiki/RSE-porting-guide).
 
 
 # Installation
